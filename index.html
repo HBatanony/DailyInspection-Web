@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام التفتيش اليومي</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="sticky-header">
+
+            <h1>نظام التفتيش اليومي</h1>
+
+            <div class="header-info">
+
+
+                <div>
+                    <strong>التاريخ:</strong>
+                    <span id="currentDate"></span>
+                </div>
+
+                <div>
+                    <strong>اسم المفتش:</strong>
+                    <input type="text" id="inspector" placeholder="أدخل اسم المفتش">
+                </div>
+
+                <div class="actions-dropdown">
+
+                    <button id="actionsBtn" type="button" onclick="toggleActionsMenu()">
+
+                        ⚙️ الإجراءات
+
+                    </button>
+
+                    <div id="actionsMenu" class="actions-menu">
+
+                        <button type="button" onclick="connectOneDrive()">
+                        
+                            ☁️ ربط OneDrive
+                        
+                    <!--
+                    
+                    <button
+                    type="button"
+                    onclick="loadFromOneDrive()">
+                    
+                    📂 تحميل من OneDrive
+                    
+                    </button>
+                    
+                    -->
+
+                        <button type="button" onclick="saveToOneDrive()">
+
+                            💾 حفظ إلى OneDrive
+
+                        </button>
+
+                        <button type="button" onclick="generatePDF()">
+
+                            📄 إنشاء تقرير PDF
+
+                        </button>
+
+
+                        <button type="button" onclick="clearAllData()">
+
+                            🗑 مسح جميع البيانات
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="stats-container">
+
+                <div class="stat-card stat-total">
+                    <span id="totalCount">0</span>
+                    <div>الإجمالي</div>
+                </div>
+
+                <div class="stat-card stat-ok">
+                    <span id="okCount">0</span>
+                    <div>مطابق</div>
+                </div>
+
+                <div class="stat-card stat-follow">
+                    <span id="followCount">0</span>
+                    <div>يحتاج متابعة</div>
+                </div>
+
+                <div class="stat-card stat-nok">
+                    <span id="nokCount">0</span>
+                    <div>غير مطابق</div>
+                </div>
+
+                <div class="stat-card stat-inspected">
+
+                    <span id="inspectedCount">0</span>
+
+                    <div>تم الفحص</div>
+
+                </div>
+
+                <div class="stat-card stat-remaining">
+
+                    <span id="remainingCount">0</span>
+
+                    <div>متبقي</div>
+
+                </div>
+
+                <div class="stat-card stat-completion">
+
+                    <span id="completionCount">0%</span>
+
+                    <div>الإنجاز</div>
+
+                </div>
+
+            </div>
+
+            <hr>
+        </div>
+
+        <div id="checklist-container"></div>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
