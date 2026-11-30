@@ -181,16 +181,30 @@ placeholder="أدخل الملاحظات">
 
 <div class="image-container">
 
-    <label class="upload-btn" title="إضافة صورة">
+    <label class="upload-btn upload-btn-camera"
+title="التقاط صورة">
 
-        📷
+📷
 
-        <input
-        type="file"
-        accept="image/*"
-        onchange="previewImage(event,'img_${itemId}')">
+<input
+type="file"
+accept="image/*"
+capture="environment"
+onchange="previewImage(event,'img_${itemId}')">
 
-    </label>
+</label>
+
+<label class="upload-btn upload-btn-gallery"
+title="اختيار صورة">
+
+🖼
+
+<input
+type="file"
+accept="image/*"
+onchange="previewImage(event,'img_${itemId}')">
+
+</label>
 
     <img
     id="img_${itemId}"
@@ -577,7 +591,7 @@ async function connectOneDrive() {
             "تم ربط مجلد OneDrive بنجاح"
         );
 
-       
+
     }
 
     catch (error) {
@@ -618,7 +632,7 @@ async function saveToOneDrive() {
             oneDriveFolderHandle.name
         );
 
-        
+
         const dataFolder =
             await oneDriveFolderHandle.getDirectoryHandle(
                 "Data"
@@ -693,7 +707,7 @@ async function saveToOneDrive() {
                     item.querySelector(
                         ".inspection-notes"
                     )?.value || "";
-                
+
                 const image =
 
                     item.querySelector(
@@ -721,8 +735,8 @@ async function saveToOneDrive() {
                             )
 
                         )
-                 
-                    
+
+
                 };
 
             })
@@ -832,7 +846,7 @@ async function loadFromOneDrive() {
             "تم تحميل البيانات بنجاح"
         );
 
-        
+
         alert(
             data.inspector
         );
@@ -862,7 +876,7 @@ async function loadFromOneDrive() {
                         ".inspection-notes"
                     );
 
-                
+
                 console.log(
                     "Found textarea",
                     index,
@@ -889,7 +903,7 @@ async function loadFromOneDrive() {
 
 }
 
-    
+
 function toggleActionsMenu() {
 
     document
