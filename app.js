@@ -179,20 +179,14 @@ data-item="${itemId}"
 placeholder="أدخل الملاحظات">
 </textarea>
 
-<div class="image-container">
-
-    <label class="upload-btn upload-btn-camera"
-title="التقاط صورة">
+<button
+type="button"
+class="upload-btn upload-btn-camera"
+onclick="openCamera('img_${itemId}')">
 
 📷
 
-<input
-type="file"
-accept="image/*"
-capture="environment"
-onchange="previewImage(event,'img_${itemId}')">
-
-</label>
+</button>
 
 <label class="upload-btn upload-btn-gallery"
 title="اختيار صورة">
@@ -255,6 +249,74 @@ function previewImage(event, imageId) {
     };
 
     reader.readAsDataURL(file);
+}
+
+async function openCamera(imageId) {
+
+    try {
+
+        const stream = await navigator.mediaDevices.getUserMedia({
+            video: {
+                facingMode: "environment"
+            }
+        });
+
+        const video = document.createElement("video");
+        video.autoplay = true;
+        video.playsInline = true;
+        video.style.position = "fixed";
+        video.style.top = "0";
+        video.style.left = "0";
+        video.style.width = "100vw";
+        video.style.height = "100vh";
+        video.style.objectFit = "cover";
+        video.style.zIndex = "9999";
+        document.body.appendChild(video);
+
+        video.srcObject = stream;
+
+        video.addEventListener("click", () => {
+
+            const canvas = document.createElement("canvas");
+
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+
+            const ctx = canvas.getContext("2d");
+
+            ctx.drawImage(
+                video,
+                0,
+                0,
+                canvas.width,
+                canvas.height
+            );
+
+            const imageData =
+                canvas.toDataURL("image/jpeg", 0.9);
+
+            const img =
+                document.getElementById(imageId);
+
+            img.src = imageData;
+            img.style.display = "block";
+
+            stream.getTracks()
+                .forEach(track => track.stop());
+
+            video.remove();
+
+            saveData();
+
+        });
+
+    } catch (error) {
+
+        alert("تعذر فتح الكاميرا");
+
+        console.error(error);
+
+    }
 }
 
 /* أضف هذا الجزء أسفلها */
