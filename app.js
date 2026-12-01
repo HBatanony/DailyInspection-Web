@@ -262,6 +262,8 @@ async function openCamera(imageId) {
             }
         });
 
+        alert("camera stream connected");
+
         const video = document.createElement("video");
         video.autoplay = true;
         video.playsInline = true;
@@ -274,9 +276,33 @@ async function openCamera(imageId) {
         video.style.zIndex = "9999";
         document.body.appendChild(video);
 
-        video.srcObject = stream;
+        video.style.background = "red";
 
-        video.addEventListener("click", () => {
+video.onloadeddata = () => {
+    console.log("video loaded");
+};
+
+        video.srcObject = stream;
+        video.style.background = "red";
+        document.body.appendChild(video);
+
+        setTimeout(() => {
+            console.log(
+                "video size:",
+                video.videoWidth,
+                video.videoHeight
+            );
+        }, 3000);
+        await new Promise(resolve => {
+            video.onloadedmetadata = () => {
+                video.play();
+                resolve();
+            };
+        });
+
+        video.addEventListener("click", async () => {
+
+            await new Promise(resolve => setTimeout(resolve, 300));
 
             const canvas = document.createElement("canvas");
 
@@ -285,6 +311,8 @@ async function openCamera(imageId) {
 
             const ctx = canvas.getContext("2d");
 
+            console.log("capture", video.readyState);
+           
             ctx.drawImage(
                 video,
                 0,
@@ -294,7 +322,9 @@ async function openCamera(imageId) {
             );
 
             const imageData =
-                canvas.toDataURL("image/jpeg", 0.9);
+                canvas.toDataURL("image/jpeg", 0.95);
+            
+            console.log(imageData.substring(0, 100));
 
             const img =
                 document.getElementById(imageId);
@@ -308,7 +338,6 @@ async function openCamera(imageId) {
             video.remove();
 
             saveData();
-
         });
 
     } catch (error) {
