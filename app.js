@@ -278,6 +278,8 @@ async function openCamera(imageId) {
 
         video.style.background = "red";
 
+        alert("video added to page");
+
 video.onloadeddata = () => {
     console.log("video loaded");
 };
