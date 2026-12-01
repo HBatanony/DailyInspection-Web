@@ -255,6 +255,7 @@ async function openCamera(imageId) {
 
     try {
 
+        alert("camera started");
         const stream = await navigator.mediaDevices.getUserMedia({
             video: {
                 facingMode: "environment"
