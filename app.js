@@ -280,9 +280,10 @@ async function openCamera(imageId) {
 
         alert("video added to page");
 
-video.onloadeddata = () => {
-    console.log("video loaded");
-};
+
+        video.onloadeddata = () => {
+            console.log("video loaded");
+        };
 
         video.srcObject = stream;
         video.style.background = "red";
@@ -314,7 +315,7 @@ video.onloadeddata = () => {
             const ctx = canvas.getContext("2d");
 
             console.log("capture", video.readyState);
-           
+
             ctx.drawImage(
                 video,
                 0,
@@ -325,7 +326,7 @@ video.onloadeddata = () => {
 
             const imageData =
                 canvas.toDataURL("image/jpeg", 0.95);
-            
+
             console.log(imageData.substring(0, 100));
 
             const img =
