@@ -866,18 +866,20 @@ if (oneDriveBtn) {
 }
 
 if (
-
     localStorage.getItem(
         "OneDriveConnected"
     ) === "true"
-
 ) {
 
-    document.getElementById(
-        "oneDriveBtn"
-    ).innerHTML =
+    const btn =
+        document.getElementById(
+            "oneDriveBtn"
+        );
 
-        "✅ OneDrive متصل";
+    if (btn) {
+        btn.innerHTML =
+            "✅ OneDrive متصل";
+    }
 
 }
 
