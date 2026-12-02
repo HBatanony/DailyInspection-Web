@@ -265,6 +265,8 @@ async function openCamera(imageId) {
         alert("camera stream connected");
 
         const video = document.createElement("video");
+        video.setAttribute("controls", true);
+        alert("video element created");
         video.autoplay = true;
         video.playsInline = true;
         video.style.position = "fixed";
@@ -284,6 +286,7 @@ async function openCamera(imageId) {
 
         video.style.objectFit = "cover";
         document.body.appendChild(video);
+        alert(document.body.contains(video));
 
         video.style.background = "red";
 
