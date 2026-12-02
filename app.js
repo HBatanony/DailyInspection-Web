@@ -228,6 +228,8 @@ container.innerHTML = html;
 
 function previewImage(event, imageId) {
 
+    alert("previewImage started");
+
     const file = event.target.files[0];
 
     if (!file) return;
