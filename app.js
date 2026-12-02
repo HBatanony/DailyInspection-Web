@@ -268,12 +268,21 @@ async function openCamera(imageId) {
         video.autoplay = true;
         video.playsInline = true;
         video.style.position = "fixed";
-        video.style.top = "0";
-        video.style.left = "0";
-        video.style.width = "100vw";
-        video.style.height = "100vh";
+        video.style.top = "50px";
+
+        video.style.left = "10px";
+
+        video.style.width = "300px";
+
+        video.style.height = "300px";
+
+        video.style.border = "5px solid red";
+
+        video.style.background = "yellow";
+
+        video.style.zIndex = "999999";
+
         video.style.objectFit = "cover";
-        video.style.zIndex = "9999";
         document.body.appendChild(video);
 
         video.style.background = "red";
