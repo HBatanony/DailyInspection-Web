@@ -235,6 +235,31 @@ textarea{
            }
 }
 
+.stats-container{
+
+display:grid;
+
+grid-template-columns:
+repeat(2,1fr);
+
+gap:6px;
+
+}
+
+.stat-card{
+
+min-width:auto;
+
+padding:8px;
+
+}
+
+.stat-card span{
+
+font-size:22px;
+
+}
+
 .upload-btn{
     display:flex;
     align-items:center;
