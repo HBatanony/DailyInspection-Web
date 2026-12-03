@@ -762,10 +762,7 @@ async function saveToOneDrive() {
 
         alert("Start Save");
 
-        const dataFolder =
-            await oneDriveFolderHandle.getDirectoryHandle(
-                "Data"
-            );
+        const dataFolder = oneDriveFolderHandle; 
         
         alert("1");
 
