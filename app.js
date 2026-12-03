@@ -179,14 +179,18 @@ data-item="${itemId}"
 placeholder="أدخل الملاحظات">
 </textarea>
 
-<button
-type="button"
-class="upload-btn upload-btn-camera"
-onclick="openCamera('img_${itemId}')">
+<label class="upload-btn upload-btn-camera"
+title="التقاط صورة">
 
 📷
 
-</button>
+<input
+type="file"
+accept="image/*"
+capture
+onchange="previewImage(event,'img_${itemId}')">
+
+</label>
 
 <label class="upload-btn upload-btn-gallery"
 title="اختيار صورة">
@@ -288,6 +292,11 @@ async function openCamera(imageId) {
 
         video.style.objectFit = "cover";
         document.body.appendChild(video);
+
+        video.style.display = "block";
+
+        document.body.style.background = "yellow";
+
         alert(document.body.contains(video));
 
         video.style.background = "red";
@@ -337,6 +346,15 @@ async function openCamera(imageId) {
                 canvas.width,
                 canvas.height
             );
+
+            document.body.appendChild(canvas);
+
+            canvas.style.position = "fixed";
+            canvas.style.top = "10px";
+            canvas.style.right = "10px";
+            canvas.style.width = "250px";
+            canvas.style.border = "5px solid red";
+            canvas.style.zIndex = "999999";
 
             const imageData =
                 canvas.toDataURL("image/jpeg", 0.95);
