@@ -309,6 +309,11 @@ async function openCamera(imageId) {
         };
 
         video.srcObject = stream;
+        document.body.appendChild(
+            document.createTextNode(
+                "VIDEO CREATED"
+            )
+        );
         video.style.background = "red";
         document.body.appendChild(video);
 
