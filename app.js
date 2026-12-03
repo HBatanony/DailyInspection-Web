@@ -769,6 +769,8 @@ async function saveToOneDrive() {
             await oneDriveFolderHandle.getDirectoryHandle(
                 "Data"
             );
+        
+        alert("Data folder found");
 
         const fileHandle =
             await dataFolder.getFileHandle(
