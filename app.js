@@ -770,7 +770,7 @@ async function saveToOneDrive() {
                 "Data"
             );
         
-        alert("Data folder found");
+        alert("1");
 
         const fileHandle =
             await dataFolder.getFileHandle(
@@ -780,9 +780,20 @@ async function saveToOneDrive() {
                 }
             );
 
+        alert("2");
+
         const writable =
             await fileHandle.createWritable();
 
+        alert("3");
+
+        await writable.close();
+
+        alert("4");
+        
+        alert("Data folder found");
+
+      
         const jsonData = {
 
             inspector:
