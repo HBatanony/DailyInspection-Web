@@ -762,32 +762,32 @@ async function saveToOneDrive() {
 
         alert("Start Save");
 
-        const dataFolder = oneDriveFolderHandle; 
-        
-        alert("1");
+        try {
 
-        const fileHandle =
-            await dataFolder.getFileHandle(
-                "InspectionData.json",
-                {
-                    create: true
-                }
+            const dataFolder = oneDriveFolderHandle;
+
+            alert("A");
+
+            const fileHandle =
+                await dataFolder.getFileHandle(
+                    "InspectionData.json",
+                    { create: true }
+                );
+
+            alert("B");
+
+        }
+        catch (e) {
+
+            alert(
+                "ERROR = " + e.message
             );
 
-        alert("2");
+        }
 
-        const writable =
-            await fileHandle.createWritable();
-
-        alert("3");
-
-        await writable.close();
-
-        alert("4");
-        
         alert("Data folder found");
 
-      
+
         const jsonData = {
 
             inspector:
